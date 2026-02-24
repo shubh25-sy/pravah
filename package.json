@@ -1,0 +1,14 @@
+{
+    "name": "pravah-navi-mumbai-house-price-predictor",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev:backend": "cd backend && python -m uvicorn main:app --reload --port 8000",
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "install:all": "cd frontend && npm install && cd .. && pip install -r backend/requirements.txt"
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.1"
+    }
+}
