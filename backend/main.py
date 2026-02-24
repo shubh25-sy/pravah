@@ -74,10 +74,6 @@ class PropertyDetails(BaseModel):
     parking: bool
     lift: bool
 
-@app.get("/")
-async def read_root():
-    return {"message": "Navi Mumbai Real Estate Intelligence API is live."}
-
 @app.get("/health")
 async def health_check():
     return {
