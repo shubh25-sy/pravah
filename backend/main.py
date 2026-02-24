@@ -218,6 +218,18 @@ async def predict(details: PropertyDetails):
         logger.error(f"Prediction Pipeline Error: {err}")
         raise HTTPException(status_code=500, detail="Internal prediction pipeline failure.")
 
+# --- Serve Frontend Static Export ---
+# In production (Render), the frontend is built to ../frontend/out
+# This must be mounted AFTER all API routes so they take priority
+FRONTEND_DIR = BASE_DIR.parent / "frontend" / "out"
+
+if FRONTEND_DIR.exists():
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+    logger.info(f"Serving frontend from {FRONTEND_DIR}")
+else:
+    logger.info("Frontend build not found — running API-only mode (run 'npm run build' in frontend/)")
+
 if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv("PORT", 8000))
